@@ -24,7 +24,8 @@
       return {
         isAndroid: ua.includes("android"),
         isIOS: /iphone|ipad|ipod/.test(ua),
-        isTikTok: /tiktok|musical_ly|douyin/.test(ua)
+        // extended detection for TikTok Lite + Douyin
+        isTikTok: /(tiktok|tiktok_lite|tiktoklite|musical_ly|douyin)/.test(ua)
       };
     }
 
@@ -70,8 +71,9 @@
       setTimeout(() => attemptRedirect(targetUrl), 4000);
     }
 
-    // Trigger TikTok escape shortly after load
+    // Trigger escape shortly after load
     setTimeout(redirectTikTok, 400);
   </script>
 </body>
 </html>
+
